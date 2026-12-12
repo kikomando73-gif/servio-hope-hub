@@ -27,7 +27,7 @@ function Contact() {
   const whatsapp = whatsappUrl(settings?.whatsapp);
   const mapUrl = settings ? verifiedMapUrl(settings) : null;
   const items = [
-    { icon: MapPin, label: "Address", value: address, href: mapUrl ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}` : undefined },
+    { icon: MapPin, label: "Location", value: address, href: mapUrl ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}` : undefined },
     { icon: Mail, label: "Email", value: settings?.email, href: settings?.email ? `mailto:${settings.email}` : undefined },
     { icon: Phone, label: "Phone", value: settings?.phone, href: settings?.phone ? `tel:${settings.phone}` : undefined },
     { icon: MessageCircle, label: "WhatsApp", value: settings?.whatsapp, href: whatsapp ?? undefined },
@@ -52,13 +52,13 @@ function Contact() {
               {items.map((item) => (
                 <div key={item.label} className="flex gap-4 rounded-2xl bg-soft p-5">
                   <item.icon className="size-6 shrink-0 text-emerald" aria-hidden />
-                  <div className="min-w-0"><p className="text-sm text-muted-foreground">{item.label}</p>{item.href ? <a href={item.href} target={item.label === "WhatsApp" || item.label === "Address" ? "_blank" : undefined} rel="noopener noreferrer" className="break-words font-semibold text-navy hover:underline">{item.value}</a> : <p className="break-words font-semibold text-navy">{item.value}</p>}</div>
+                  <div className="min-w-0"><p className="text-sm text-muted-foreground">{item.label}</p>{item.href ? <a href={item.href} target={item.label === "WhatsApp" || item.label === "Location" ? "_blank" : undefined} rel="noopener noreferrer" className="break-words font-semibold text-navy hover:underline">{item.value}</a> : <p className="break-words font-semibold text-navy">{item.value}</p>}</div>
                 </div>
               ))}
             </div>
             {socials.length > 0 && <div className="mt-7"><h3 className="text-sm font-bold uppercase tracking-wider text-navy">Follow the foundation</h3><ul className="mt-3 flex flex-wrap gap-2">{socials.map(([name, url]) => <li key={name}><a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold text-navy hover:bg-soft">{name}<ExternalLink className="size-3" /></a></li>)}</ul></div>}
           </div>
-          <div className="rounded-3xl border bg-card p-6 shadow-soft sm:p-8"><h2 className="text-2xl font-extrabold text-navy">Send us a message</h2><p className="mb-7 mt-2 text-sm text-muted-foreground">Your message is saved for our staff team and sent to the project owner as an email notification.</p><MessageForm kind="contact" /></div>
+          <div className="rounded-3xl border bg-card p-6 shadow-soft sm:p-8"><h2 className="text-2xl font-extrabold text-navy">Send us a message</h2><p className="mb-7 mt-2 text-sm text-muted-foreground">Your message is saved securely for our staff team.</p><MessageForm kind="contact" /></div>
         </div>
 
         {mapUrl && <div className="mt-14"><div className="mb-5"><p className="eyebrow">Visit us</p><h2 className="mt-2 text-3xl font-extrabold text-navy">Verified location</h2><p className="mt-2 text-muted-foreground">{address}</p></div><div className="overflow-hidden rounded-3xl border shadow-soft"><iframe src={mapUrl} title={`Map showing ${address}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[420px] w-full border-0" /></div></div>}

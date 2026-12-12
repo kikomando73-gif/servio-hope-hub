@@ -34,14 +34,14 @@
 - [x] Verify publishing, scheduling, draft privacy and public read-back; remove temporary records.
 
 # Phase 12: Media gallery
-- [ ] Keep existing programme, project and article galleries; add a shared media library without duplicating them.
-- [ ] Add public photo, video and album browsing with project/event filtering and accessible media viewing.
-- [ ] Add staff uploads, optimized image derivatives, captions, categories, albums, ordering, featured items, visibility, consent controls and deletion.
-- [ ] Verify public visibility, consent safeguards, administration and phone layout; remove temporary records and files.
+- [x] Keep existing programme, project and article galleries; add a shared media library without duplicating them.
+- [x] Add public photo, video and album browsing with project/event filtering and accessible media viewing.
+- [x] Add staff uploads, optimized image derivatives, captions, categories, albums, ordering, featured items, visibility, consent controls and deletion.
+- [x] Verify photo/video upload and playback, public visibility, consent safeguards, administration and phone layout; remove temporary records, roles and files.
 
 # Phase 13: Contact page
 - [x] Reuse the existing contact form, stored staff inbox and site settings rather than creating duplicates.
-- [ ] Add configurable district, WhatsApp and verified-map settings; show only saved contact details and social links.
-- [ ] Move message submission through validated server code with spam traps and owner notification.
+- [x] Add configurable district, WhatsApp and verified-map settings; show only saved contact details and social links.
+- [x] Move message submission through validated server code with spam traps and owner notification.
 - [x] Keep the hidden spam trap and timing check; the user chose to skip a custom submission-frequency limit.
-- [ ] Verify a real contact submission, stored staff read-back, owner email and phone layout; remove the test message.
+- [x] Verify a real contact submission, stored staff read-back, owner email and phone layout; remove the test message.
