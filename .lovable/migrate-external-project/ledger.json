@@ -39,7 +39,7 @@
   "source": "private media bucket",
   "outcome": "migrate",
   "status": "pending",
-  "next_action": "bucket created; re-upload previously uploaded media; real logo needed"
+  "next_action": "bucket created; re-upload previously uploaded media; logo shows at 64x64 from archive favicon, high-res original still needed (user's attachment was a pointer into the old project's CDN, unreadable from this project)"
  },
  {
   "capability": "ai",
