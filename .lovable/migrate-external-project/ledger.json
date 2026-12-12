@@ -1,0 +1,58 @@
+[
+ {
+  "capability": "code",
+  "source": "TanStack Start app (Lovable)",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "schema",
+  "source": "drizzle/migrations 0000-0009",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "records",
+  "source": "source Lovable Cloud database",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "user provides CSV/JSON exports"
+ },
+ {
+  "capability": "auth_identities",
+  "source": "email/password accounts",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "user provides users export; first-signup admin trigger bootstraps meanwhile"
+ },
+ {
+  "capability": "authorization",
+  "source": "user_roles + has_role/is_staff + RLS",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "RLS and roles applied"
+ },
+ {
+  "capability": "file_bytes",
+  "source": "private media bucket",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "bucket created; re-upload previously uploaded media; real logo needed"
+ },
+ {
+  "capability": "ai",
+  "source": "Lovable AI Gateway cause matcher",
+  "outcome": "preserve",
+  "status": "preserved",
+  "next_action": "none"
+ },
+ {
+  "capability": "verification",
+  "source": "-",
+  "outcome": "verify",
+  "status": "partial",
+  "next_action": "pages load; sign-in and admin flows untested"
+ }
+]
