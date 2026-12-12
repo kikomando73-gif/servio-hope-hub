@@ -92,6 +92,20 @@
       "when": 1797097839393,
       "tag": "0012_align_signed_in_media_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797098640802,
+      "tag": "0013_add_admin_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797098762505,
+      "tag": "0014_admin_dashboard_security_and_cms",
+      "breakpoints": true
     }
   ]
 }
