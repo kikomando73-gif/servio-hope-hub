@@ -391,6 +391,129 @@ export type Database = {
         }
         Relationships: []
       }
+      media_albums: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          published: boolean
+          slug: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          published?: boolean
+          slug: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          published?: boolean
+          slug?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      media_items: {
+        Row: {
+          album_id: string | null
+          alt_text: string
+          caption: string
+          category: string
+          consent_status: string
+          created_at: string
+          event_id: string | null
+          featured: boolean
+          id: string
+          kind: string
+          media_url: string
+          project_id: string | null
+          published: boolean
+          sensitive_subjects: boolean
+          sort_order: number
+          storage_paths: string[]
+          thumbnail_url: string | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          album_id?: string | null
+          alt_text?: string
+          caption?: string
+          category?: string
+          consent_status?: string
+          created_at?: string
+          event_id?: string | null
+          featured?: boolean
+          id?: string
+          kind: string
+          media_url: string
+          project_id?: string | null
+          published?: boolean
+          sensitive_subjects?: boolean
+          sort_order?: number
+          storage_paths?: string[]
+          thumbnail_url?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          album_id?: string | null
+          alt_text?: string
+          caption?: string
+          category?: string
+          consent_status?: string
+          created_at?: string
+          event_id?: string | null
+          featured?: boolean
+          id?: string
+          kind?: string
+          media_url?: string
+          project_id?: string | null
+          published?: boolean
+          sensitive_subjects?: boolean
+          sort_order?: number
+          storage_paths?: string[]
+          thumbnail_url?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_items_album_id_fkey"
+            columns: ["album_id"]
+            isOneToOne: false
+            referencedRelation: "media_albums"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "media_items_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "media_items_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       messages: {
         Row: {
           created_at: string
@@ -823,6 +946,7 @@ export type Database = {
           about_intro: string | null
           address: string | null
           country: string
+          district: string | null
           domain: string | null
           donate_instructions: string | null
           donate_intro: string | null
@@ -839,6 +963,7 @@ export type Database = {
           legal_status: string
           linkedin_url: string | null
           logo_url: string | null
+          map_verified: boolean
           mission: string | null
           motto: string
           og_image_url: string | null
@@ -849,6 +974,7 @@ export type Database = {
           values: string | null
           vision: string | null
           volunteer_intro: string | null
+          whatsapp: string | null
           x_url: string | null
           youtube_url: string | null
         }
@@ -858,6 +984,7 @@ export type Database = {
           about_intro?: string | null
           address?: string | null
           country?: string
+          district?: string | null
           domain?: string | null
           donate_instructions?: string | null
           donate_intro?: string | null
@@ -874,6 +1001,7 @@ export type Database = {
           legal_status?: string
           linkedin_url?: string | null
           logo_url?: string | null
+          map_verified?: boolean
           mission?: string | null
           motto?: string
           og_image_url?: string | null
@@ -884,6 +1012,7 @@ export type Database = {
           values?: string | null
           vision?: string | null
           volunteer_intro?: string | null
+          whatsapp?: string | null
           x_url?: string | null
           youtube_url?: string | null
         }
@@ -892,6 +1021,7 @@ export type Database = {
           about_intro?: string | null
           address?: string | null
           country?: string
+          district?: string | null
           domain?: string | null
           donate_instructions?: string | null
           donate_intro?: string | null
@@ -908,6 +1038,7 @@ export type Database = {
           legal_status?: string
           linkedin_url?: string | null
           logo_url?: string | null
+          map_verified?: boolean
           mission?: string | null
           motto?: string
           og_image_url?: string | null
@@ -918,6 +1049,7 @@ export type Database = {
           values?: string | null
           vision?: string | null
           volunteer_intro?: string | null
+          whatsapp?: string | null
           x_url?: string | null
           youtube_url?: string | null
         }

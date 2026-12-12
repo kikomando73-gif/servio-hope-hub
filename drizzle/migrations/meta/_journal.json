@@ -71,6 +71,27 @@
       "when": 1797095288376,
       "tag": "0009_programme_details",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797097689343,
+      "tag": "0010_media_gallery_and_contact_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797097818942,
+      "tag": "0011_enforce_media_consent_before_publishing",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797097839393,
+      "tag": "0012_align_signed_in_media_visibility",
+      "breakpoints": true
     }
   ]
 }

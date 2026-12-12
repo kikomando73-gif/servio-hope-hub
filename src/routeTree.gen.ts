@@ -25,6 +25,7 @@ import { Route as AuthenticatedAdminAboutRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminAssistanceRouteImport } from './routes/_authenticated/admin.assistance'
 import { Route as AuthenticatedAdminCampaignsRouteImport } from './routes/_authenticated/admin.campaigns'
 import { Route as AuthenticatedAdminDonationsRouteImport } from './routes/_authenticated/admin.donations'
+import { Route as AuthenticatedAdminMediaRouteImport } from './routes/_authenticated/admin.media'
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
 import { Route as AuthenticatedAdminPostsRouteImport } from './routes/_authenticated/admin.posts'
 import { Route as AuthenticatedAdminProgramsRouteImport } from './routes/_authenticated/admin.programs'
@@ -34,6 +35,8 @@ import { Route as AuthenticatedAdminTeamRouteImport } from './routes/_authentica
 import { Route as AuthenticatedAdminVolunteersRouteImport } from './routes/_authenticated/admin.volunteers'
 import { Route as SiteCampaignsIndexRouteImport } from './routes/_site.campaigns.index'
 import { Route as SiteCampaignsSlugRouteImport } from './routes/_site.campaigns.$slug'
+import { Route as SiteGalleryIndexRouteImport } from './routes/_site.gallery.index'
+import { Route as SiteGallerySlugRouteImport } from './routes/_site.gallery.$slug'
 import { Route as SiteNewsIndexRouteImport } from './routes/_site.news.index'
 import { Route as SiteNewsSlugRouteImport } from './routes/_site.news.$slug'
 import { Route as SiteProgramsIndexRouteImport } from './routes/_site.programs.index'
@@ -122,6 +125,11 @@ const AuthenticatedAdminDonationsRoute =
     path: '/donations',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminMediaRoute = AuthenticatedAdminMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminMessagesRoute =
   AuthenticatedAdminMessagesRouteImport.update({
     id: '/messages',
@@ -172,6 +180,16 @@ const SiteCampaignsSlugRoute = SiteCampaignsSlugRouteImport.update({
   path: '/campaigns/$slug',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteGalleryIndexRoute = SiteGalleryIndexRouteImport.update({
+  id: '/gallery/',
+  path: '/gallery/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteGallerySlugRoute = SiteGallerySlugRouteImport.update({
+  id: '/gallery/$slug',
+  path: '/gallery/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteNewsIndexRoute = SiteNewsIndexRouteImport.update({
   id: '/news/',
   path: '/news/',
@@ -217,6 +235,7 @@ export interface FileRoutesByFullPath {
   '/admin/assistance': typeof AuthenticatedAdminAssistanceRoute
   '/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
   '/admin/donations': typeof AuthenticatedAdminDonationsRoute
+  '/admin/media': typeof AuthenticatedAdminMediaRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/posts': typeof AuthenticatedAdminPostsRoute
   '/admin/programs': typeof AuthenticatedAdminProgramsRoute
@@ -225,11 +244,13 @@ export interface FileRoutesByFullPath {
   '/admin/team': typeof AuthenticatedAdminTeamRoute
   '/admin/volunteers': typeof AuthenticatedAdminVolunteersRoute
   '/campaigns/$slug': typeof SiteCampaignsSlugRoute
+  '/gallery/$slug': typeof SiteGallerySlugRoute
   '/news/$slug': typeof SiteNewsSlugRoute
   '/programs/$slug': typeof SiteProgramsSlugRoute
   '/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/campaigns/': typeof SiteCampaignsIndexRoute
+  '/gallery/': typeof SiteGalleryIndexRoute
   '/news/': typeof SiteNewsIndexRoute
   '/programs/': typeof SiteProgramsIndexRoute
   '/projects/': typeof SiteProjectsIndexRoute
@@ -247,6 +268,7 @@ export interface FileRoutesByTo {
   '/admin/assistance': typeof AuthenticatedAdminAssistanceRoute
   '/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
   '/admin/donations': typeof AuthenticatedAdminDonationsRoute
+  '/admin/media': typeof AuthenticatedAdminMediaRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/posts': typeof AuthenticatedAdminPostsRoute
   '/admin/programs': typeof AuthenticatedAdminProgramsRoute
@@ -255,11 +277,13 @@ export interface FileRoutesByTo {
   '/admin/team': typeof AuthenticatedAdminTeamRoute
   '/admin/volunteers': typeof AuthenticatedAdminVolunteersRoute
   '/campaigns/$slug': typeof SiteCampaignsSlugRoute
+  '/gallery/$slug': typeof SiteGallerySlugRoute
   '/news/$slug': typeof SiteNewsSlugRoute
   '/programs/$slug': typeof SiteProgramsSlugRoute
   '/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/campaigns': typeof SiteCampaignsIndexRoute
+  '/gallery': typeof SiteGalleryIndexRoute
   '/news': typeof SiteNewsIndexRoute
   '/programs': typeof SiteProgramsIndexRoute
   '/projects': typeof SiteProjectsIndexRoute
@@ -281,6 +305,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/assistance': typeof AuthenticatedAdminAssistanceRoute
   '/_authenticated/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
   '/_authenticated/admin/donations': typeof AuthenticatedAdminDonationsRoute
+  '/_authenticated/admin/media': typeof AuthenticatedAdminMediaRoute
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/_authenticated/admin/posts': typeof AuthenticatedAdminPostsRoute
   '/_authenticated/admin/programs': typeof AuthenticatedAdminProgramsRoute
@@ -289,11 +314,13 @@ export interface FileRoutesById {
   '/_authenticated/admin/team': typeof AuthenticatedAdminTeamRoute
   '/_authenticated/admin/volunteers': typeof AuthenticatedAdminVolunteersRoute
   '/_site/campaigns/$slug': typeof SiteCampaignsSlugRoute
+  '/_site/gallery/$slug': typeof SiteGallerySlugRoute
   '/_site/news/$slug': typeof SiteNewsSlugRoute
   '/_site/programs/$slug': typeof SiteProgramsSlugRoute
   '/_site/projects/$slug': typeof SiteProjectsSlugRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_site/campaigns/': typeof SiteCampaignsIndexRoute
+  '/_site/gallery/': typeof SiteGalleryIndexRoute
   '/_site/news/': typeof SiteNewsIndexRoute
   '/_site/programs/': typeof SiteProgramsIndexRoute
   '/_site/projects/': typeof SiteProjectsIndexRoute
@@ -314,6 +341,7 @@ export interface FileRouteTypes {
     | '/admin/assistance'
     | '/admin/campaigns'
     | '/admin/donations'
+    | '/admin/media'
     | '/admin/messages'
     | '/admin/posts'
     | '/admin/programs'
@@ -322,11 +350,13 @@ export interface FileRouteTypes {
     | '/admin/team'
     | '/admin/volunteers'
     | '/campaigns/$slug'
+    | '/gallery/$slug'
     | '/news/$slug'
     | '/programs/$slug'
     | '/projects/$slug'
     | '/admin/'
     | '/campaigns/'
+    | '/gallery/'
     | '/news/'
     | '/programs/'
     | '/projects/'
@@ -344,6 +374,7 @@ export interface FileRouteTypes {
     | '/admin/assistance'
     | '/admin/campaigns'
     | '/admin/donations'
+    | '/admin/media'
     | '/admin/messages'
     | '/admin/posts'
     | '/admin/programs'
@@ -352,11 +383,13 @@ export interface FileRouteTypes {
     | '/admin/team'
     | '/admin/volunteers'
     | '/campaigns/$slug'
+    | '/gallery/$slug'
     | '/news/$slug'
     | '/programs/$slug'
     | '/projects/$slug'
     | '/admin'
     | '/campaigns'
+    | '/gallery'
     | '/news'
     | '/programs'
     | '/projects'
@@ -377,6 +410,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/assistance'
     | '/_authenticated/admin/campaigns'
     | '/_authenticated/admin/donations'
+    | '/_authenticated/admin/media'
     | '/_authenticated/admin/messages'
     | '/_authenticated/admin/posts'
     | '/_authenticated/admin/programs'
@@ -385,11 +419,13 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/team'
     | '/_authenticated/admin/volunteers'
     | '/_site/campaigns/$slug'
+    | '/_site/gallery/$slug'
     | '/_site/news/$slug'
     | '/_site/programs/$slug'
     | '/_site/projects/$slug'
     | '/_authenticated/admin/'
     | '/_site/campaigns/'
+    | '/_site/gallery/'
     | '/_site/news/'
     | '/_site/programs/'
     | '/_site/projects/'
@@ -516,6 +552,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminDonationsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/media': {
+      id: '/_authenticated/admin/media'
+      path: '/media'
+      fullPath: '/admin/media'
+      preLoaderRoute: typeof AuthenticatedAdminMediaRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/messages': {
       id: '/_authenticated/admin/messages'
       path: '/messages'
@@ -579,6 +622,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteCampaignsSlugRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/gallery/': {
+      id: '/_site/gallery/'
+      path: '/gallery'
+      fullPath: '/gallery/'
+      preLoaderRoute: typeof SiteGalleryIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/gallery/$slug': {
+      id: '/_site/gallery/$slug'
+      path: '/gallery/$slug'
+      fullPath: '/gallery/$slug'
+      preLoaderRoute: typeof SiteGallerySlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/news/': {
       id: '/_site/news/'
       path: '/news'
@@ -629,6 +686,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAssistanceRoute: typeof AuthenticatedAdminAssistanceRoute
   AuthenticatedAdminCampaignsRoute: typeof AuthenticatedAdminCampaignsRoute
   AuthenticatedAdminDonationsRoute: typeof AuthenticatedAdminDonationsRoute
+  AuthenticatedAdminMediaRoute: typeof AuthenticatedAdminMediaRoute
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
   AuthenticatedAdminPostsRoute: typeof AuthenticatedAdminPostsRoute
   AuthenticatedAdminProgramsRoute: typeof AuthenticatedAdminProgramsRoute
@@ -644,6 +702,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAssistanceRoute: AuthenticatedAdminAssistanceRoute,
   AuthenticatedAdminCampaignsRoute: AuthenticatedAdminCampaignsRoute,
   AuthenticatedAdminDonationsRoute: AuthenticatedAdminDonationsRoute,
+  AuthenticatedAdminMediaRoute: AuthenticatedAdminMediaRoute,
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
   AuthenticatedAdminPostsRoute: AuthenticatedAdminPostsRoute,
   AuthenticatedAdminProgramsRoute: AuthenticatedAdminProgramsRoute,
@@ -676,10 +735,12 @@ interface SiteRouteChildren {
   SiteRequestAssistanceRoute: typeof SiteRequestAssistanceRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SiteCampaignsSlugRoute: typeof SiteCampaignsSlugRoute
+  SiteGallerySlugRoute: typeof SiteGallerySlugRoute
   SiteNewsSlugRoute: typeof SiteNewsSlugRoute
   SiteProgramsSlugRoute: typeof SiteProgramsSlugRoute
   SiteProjectsSlugRoute: typeof SiteProjectsSlugRoute
   SiteCampaignsIndexRoute: typeof SiteCampaignsIndexRoute
+  SiteGalleryIndexRoute: typeof SiteGalleryIndexRoute
   SiteNewsIndexRoute: typeof SiteNewsIndexRoute
   SiteProgramsIndexRoute: typeof SiteProgramsIndexRoute
   SiteProjectsIndexRoute: typeof SiteProjectsIndexRoute
@@ -693,10 +754,12 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteRequestAssistanceRoute: SiteRequestAssistanceRoute,
   SiteIndexRoute: SiteIndexRoute,
   SiteCampaignsSlugRoute: SiteCampaignsSlugRoute,
+  SiteGallerySlugRoute: SiteGallerySlugRoute,
   SiteNewsSlugRoute: SiteNewsSlugRoute,
   SiteProgramsSlugRoute: SiteProgramsSlugRoute,
   SiteProjectsSlugRoute: SiteProjectsSlugRoute,
   SiteCampaignsIndexRoute: SiteCampaignsIndexRoute,
+  SiteGalleryIndexRoute: SiteGalleryIndexRoute,
   SiteNewsIndexRoute: SiteNewsIndexRoute,
   SiteProgramsIndexRoute: SiteProgramsIndexRoute,
   SiteProjectsIndexRoute: SiteProjectsIndexRoute,

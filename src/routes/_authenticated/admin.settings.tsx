@@ -18,7 +18,7 @@ export const Route = createFileRoute("/_authenticated/admin/settings")({
 });
 
 type K = keyof Settings;
-const SECTIONS: { title: string; fields: { k: K; label: string; type?: "textarea" | "image"; hint?: string }[] }[] = [
+const SECTIONS: { title: string; fields: { k: K; label: string; type?: "textarea" | "image" | "boolean"; hint?: string }[] }[] = [
   { title: "Organisation", fields: [
     { k: "org_name", label: "Official name" }, { k: "abbreviation", label: "Abbreviation" }, { k: "motto", label: "Motto" },
     { k: "country", label: "Country" },
@@ -26,7 +26,9 @@ const SECTIONS: { title: string; fields: { k: K; label: string; type?: "textarea
     { k: "registration_number", label: "Registration number (optional)" }, { k: "domain", label: "Website domain" },
   ]},
   { title: "Contact & social", fields: [
-    { k: "email", label: "Email" }, { k: "phone", label: "Phone" }, { k: "address", label: "Address", type: "textarea" },
+    { k: "email", label: "Email" }, { k: "phone", label: "Phone" }, { k: "whatsapp", label: "WhatsApp number", hint: "Use the full international number, for example +256…" },
+    { k: "district", label: "District" }, { k: "address", label: "Address", type: "textarea" },
+    { k: "map_verified", label: "Address and location are verified", type: "boolean", hint: "Show a map only after you have verified the saved address, district and country." },
     { k: "facebook_url", label: "Facebook URL" }, { k: "x_url", label: "X (Twitter) URL" }, { k: "instagram_url", label: "Instagram URL" },
     { k: "linkedin_url", label: "LinkedIn URL" }, { k: "youtube_url", label: "YouTube URL" },
   ]},
@@ -90,6 +92,8 @@ function SettingsPage() {
                     <ImageUpload value={form[f.k] as string | null} onChange={(u) => setForm((s) => ({ ...s, [f.k]: u }))} label={f.label} />
                   ) : f.type === "textarea" ? (
                     <Textarea id={`s-${f.k}`} rows={4} value={(form[f.k] as string) ?? ""} onChange={(e) => setForm((s) => ({ ...s, [f.k]: e.target.value }))} />
+                  ) : f.type === "boolean" ? (
+                    <label className="flex min-h-9 items-center gap-3"><input id={`s-${f.k}`} type="checkbox" className="size-4 accent-emerald" checked={Boolean(form[f.k])} onChange={(e) => setForm((s) => ({ ...s, [f.k]: e.target.checked }))} /><span className="text-sm text-muted-foreground">Verified for public display</span></label>
                   ) : (
                     <Input id={`s-${f.k}`} value={(form[f.k] as string) ?? ""} onChange={(e) => setForm((s) => ({ ...s, [f.k]: e.target.value }))} />
                   )}
