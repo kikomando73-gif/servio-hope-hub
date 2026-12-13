@@ -45,3 +45,11 @@
 - [x] Move message submission through validated server code with spam traps and owner notification.
 - [x] Keep the hidden spam trap and timing check; the user chose to skip a custom submission-frequency limit.
 - [x] Verify a real contact submission, stored staff read-back, owner email and phone layout; remove the test message.
+
+# Phase 14: Complete administration
+- [ ] Extend overview with real filtered statistics, charts, activity, notifications and exports.
+- [ ] Add missing content, homepage, events, partners, impact, reports, subscribers, menus, footer and SEO workspaces.
+- [ ] Add draft/live preview/publishing/version restore and wire configured content to public pages.
+- [ ] Enforce staff roles, invitations, MFA, storage access and protected audit logs.
+- [ ] Provision initial Super Admin for the owner-selected email after its account is confirmed (owner supplied email; account check pending).
+- [ ] Exercise role restrictions, invitations, builder publishing, navigation, dashboard and mobile screens; run tests.

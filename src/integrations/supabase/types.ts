@@ -1641,6 +1641,7 @@ export type Database = {
         Args: { _area: string; _user_id: string }
         Returns: boolean
       }
+      can_use_media: { Args: { _user_id: string }; Returns: boolean }
       create_admin_invitation: {
         Args: {
           _email: string
