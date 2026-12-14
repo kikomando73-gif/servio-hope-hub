@@ -113,6 +113,20 @@
       "when": 1797139056147,
       "tag": "0015_isolate_public_reads_and_content_access",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797228193992,
+      "tag": "0016_admin_filtered_overview",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797228241371,
+      "tag": "0017_invite_only_signup_and_content_versions",
+      "breakpoints": true
     }
   ]
 }

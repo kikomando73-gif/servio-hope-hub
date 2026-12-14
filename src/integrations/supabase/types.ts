@@ -21,6 +21,8 @@ export type Database = {
           id: string
           image_url: string | null
           published: boolean
+          seo_description: string
+          seo_title: string
           slug: string
           sort_order: number
           title: string
@@ -33,6 +35,8 @@ export type Database = {
           id?: string
           image_url?: string | null
           published?: boolean
+          seo_description?: string
+          seo_title?: string
           slug: string
           sort_order?: number
           title: string
@@ -44,6 +48,8 @@ export type Database = {
           id?: string
           image_url?: string | null
           published?: boolean
+          seo_description?: string
+          seo_title?: string
           slug?: string
           sort_order?: number
           title?: string
@@ -207,6 +213,8 @@ export type Database = {
           program_id: string | null
           project_id: string | null
           published: boolean
+          seo_description: string
+          seo_title: string
           slug: string
           sort_order: number
           start_date: string | null
@@ -227,6 +235,8 @@ export type Database = {
           program_id?: string | null
           project_id?: string | null
           published?: boolean
+          seo_description?: string
+          seo_title?: string
           slug: string
           sort_order?: number
           start_date?: string | null
@@ -246,6 +256,8 @@ export type Database = {
           program_id?: string | null
           project_id?: string | null
           published?: boolean
+          seo_description?: string
+          seo_title?: string
           slug?: string
           sort_order?: number
           start_date?: string | null
@@ -270,6 +282,37 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      content_revisions: {
+        Row: {
+          area: string
+          content: NonNullable<Json>
+          created_at: string
+          created_by: string | null
+          entity: string
+          id: string
+          record_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          area: string
+          content: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          entity: string
+          id?: string
+          record_id: string
+        }
+        Update: {
+          area?: string
+          content?: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          entity?: string
+          id?: string
+          record_id?: string
+        }
+        Relationships: []
       }
       donations: {
         Row: {
@@ -410,6 +453,8 @@ export type Database = {
           published: boolean
           registration_deadline: string | null
           registration_enabled: boolean
+          seo_description: string
+          seo_title: string
           slug: string
           start_time: string
           status: string
@@ -435,6 +480,8 @@ export type Database = {
           published?: boolean
           registration_deadline?: string | null
           registration_enabled?: boolean
+          seo_description?: string
+          seo_title?: string
           slug: string
           start_time: string
           status?: string
@@ -459,6 +506,8 @@ export type Database = {
           published?: boolean
           registration_deadline?: string | null
           registration_enabled?: boolean
+          seo_description?: string
+          seo_title?: string
           slug?: string
           start_time?: string
           status?: string
@@ -840,6 +889,8 @@ export type Database = {
           id: string
           image_url: string | null
           published: boolean
+          seo_description: string
+          seo_title: string
           slug: string
           sort_order: number
           title: string
@@ -854,6 +905,8 @@ export type Database = {
           id?: string
           image_url?: string | null
           published?: boolean
+          seo_description?: string
+          seo_title?: string
           slug: string
           sort_order?: number
           title: string
@@ -867,6 +920,8 @@ export type Database = {
           id?: string
           image_url?: string | null
           published?: boolean
+          seo_description?: string
+          seo_title?: string
           slug?: string
           sort_order?: number
           title?: string
@@ -1041,6 +1096,8 @@ export type Database = {
           objectives: string
           published: boolean
           related_story_ids: string[]
+          seo_description: string
+          seo_title: string
           slug: string
           sort_order: number
           summary: string
@@ -1060,6 +1117,8 @@ export type Database = {
           objectives?: string
           published?: boolean
           related_story_ids?: string[]
+          seo_description?: string
+          seo_title?: string
           slug: string
           sort_order?: number
           summary?: string
@@ -1078,6 +1137,8 @@ export type Database = {
           objectives?: string
           published?: boolean
           related_story_ids?: string[]
+          seo_description?: string
+          seo_title?: string
           slug?: string
           sort_order?: number
           summary?: string
@@ -1149,6 +1210,8 @@ export type Database = {
           project_manager: string | null
           published: boolean
           related_campaigns: NonNullable<Json>
+          seo_description: string
+          seo_title: string
           slug: string
           sort_order: number
           start_date: string | null
@@ -1176,6 +1239,8 @@ export type Database = {
           project_manager?: string | null
           published?: boolean
           related_campaigns?: NonNullable<Json>
+          seo_description?: string
+          seo_title?: string
           slug: string
           sort_order?: number
           start_date?: string | null
@@ -1202,6 +1267,8 @@ export type Database = {
           project_manager?: string | null
           published?: boolean
           related_campaigns?: NonNullable<Json>
+          seo_description?: string
+          seo_title?: string
           slug?: string
           sort_order?: number
           start_date?: string | null
@@ -1229,6 +1296,8 @@ export type Database = {
           file_url: string | null
           id: string
           published: boolean
+          seo_description: string
+          seo_title: string
           sort_order: number
           summary: string
           title: string
@@ -1243,6 +1312,8 @@ export type Database = {
           file_url?: string | null
           id?: string
           published?: boolean
+          seo_description?: string
+          seo_title?: string
           sort_order?: number
           summary?: string
           title: string
@@ -1256,6 +1327,8 @@ export type Database = {
           file_url?: string | null
           id?: string
           published?: boolean
+          seo_description?: string
+          seo_title?: string
           sort_order?: number
           summary?: string
           title?: string
@@ -1423,6 +1496,8 @@ export type Database = {
           image_url: string | null
           position: string
           published: boolean
+          seo_description: string
+          seo_title: string
           slug: string
           sort_order: number
           title: string
@@ -1436,6 +1511,8 @@ export type Database = {
           image_url?: string | null
           position?: string
           published?: boolean
+          seo_description?: string
+          seo_title?: string
           slug: string
           sort_order?: number
           title: string
@@ -1448,6 +1525,8 @@ export type Database = {
           image_url?: string | null
           position?: string
           published?: boolean
+          seo_description?: string
+          seo_title?: string
           slug?: string
           sort_order?: number
           title?: string
@@ -1630,6 +1709,7 @@ export type Database = {
           user_id: string
         }[]
       }
+      admin_overview: { Args: { _from?: string; _to?: string }; Returns: Json }
       admin_set_user_roles: {
         Args: {
           _roles: Database["public"]["Enums"]["app_role"][]
@@ -1672,6 +1752,7 @@ export type Database = {
         Returns: undefined
       }
       mfa_ok: { Args: Record<PropertyKey, never>; Returns: boolean }
+      restore_content_revision: { Args: { _id: string }; Returns: undefined }
       revoke_admin_invitation: { Args: { _id: string }; Returns: undefined }
     }
     Enums: {

@@ -27,7 +27,7 @@ export function PageBuilder({slug}: {slug:string}) {
     validatePage(content);
     const {data:{user}}=await supabase.auth.getUser();
     if(q.data){const {error}=await supabase.from("page_revisions").insert({slug,title:q.data.title,content:q.data.draft,seo:{title:q.data.seo_title,description:q.data.seo_description,image:q.data.og_image_url},note:action,created_by:user?.id??null});if(error)throw error;}
-    const patch={title,draft:content as unknown as Json,seo_title:seoTitle,seo_description:seoDescription,og_image_url:ogImage,updated_by:user?.id??null,
+    const patch={title,draft:content as unknown as NonNullable<Json>,seo_title:seoTitle,seo_description:seoDescription,og_image_url:ogImage,updated_by:user?.id??null,
       ...(action==="publish"?{published:content as unknown as Json,status:"published",published_at:new Date().toISOString()}:action==="unpublish"?{status:"unpublished"}:{})};
     const {error}=await supabase.from("page_documents").update(patch).eq("slug",slug);if(error)throw error;
   },onSuccess:(_,a)=>{toast.success(a==="publish"?"Published to website":a==="unpublish"?"Unpublished":"Draft saved");qc.invalidateQueries({queryKey:["admin","page",slug]});qc.invalidateQueries({queryKey:["admin","revisions",slug]});qc.invalidateQueries({queryKey:["published-page",slug]});},onError:(e:Error)=>toast.error(e.message)});

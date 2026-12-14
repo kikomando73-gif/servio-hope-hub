@@ -6,9 +6,10 @@ export function useRoles() {
     queryKey: ["my-roles"],
     queryFn: async () => {
       const { data: u } = await supabase.auth.getUser();
-      if (!u.user) return { email: "", roles: [] as string[] };
+      if (!u.user) return { email: "", userId: "", mfaRequired: false, roles: [] as string[] };
       const { data } = await supabase.from("user_roles").select("role").eq("user_id", u.user.id);
-      return { email: u.user.email ?? "", roles: (data ?? []).map((r) => r.role as string) };
+      const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      return { email: u.user.email ?? "", userId: u.user.id, mfaRequired: assurance?.nextLevel === "aal2" && assurance.currentLevel !== "aal2", roles: (data ?? []).map((r) => r.role as string) };
     },
   });
 }
