@@ -1,58 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { FileText, FolderKanban, Inbox, Newspaper } from "lucide-react";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { Download, ArrowUpRight, HandHeart, Megaphone, FolderKanban, Users, LifeBuoy, CalendarDays, Newspaper, Inbox, Bell } from "lucide-react";
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
+import { overviewQuery, adminHead } from "@/lib/admin-dashboard";
+import { exportCsv } from "@/lib/admin-permissions";
 import { supabase } from "@/integrations/supabase/client";
-import { Skeleton } from "@/components/ui/skeleton";
-
-export const Route = createFileRoute("/_authenticated/admin/")({
-  head: () => ({ meta: [{ title: "Dashboard overview — Servio Hope Foundation" }, { name: "description", content: "Foundation website activity overview." }, { property: "og:title", content: "Dashboard overview — Servio Hope Foundation" }, { property: "og:description", content: "Foundation website activity overview." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
-  component: Dashboard,
-});
-
-async function count(table: "programs" | "projects" | "posts" | "messages", filter?: (q: any) => any) {
-  let q = supabase.from(table).select("id", { count: "exact", head: true });
-  if (filter) q = filter(q);
-  const { count: c } = await q;
-  return c ?? 0;
-}
-
-function Dashboard() {
-  const stats = useQuery({
-    queryKey: ["admin", "stats"],
-    queryFn: async () => ({
-      programs: await count("programs"),
-      projects: await count("projects"),
-      posts: await count("posts"),
-      unread: await count("messages", (q) => q.eq("is_read", false)),
-    }),
-  });
-  const cards = [
-    { label: "Programmes", value: stats.data?.programs, icon: FileText, to: "/admin/programs" },
-    { label: "Projects", value: stats.data?.projects, icon: FolderKanban, to: "/admin/projects" },
-    { label: "News posts", value: stats.data?.posts, icon: Newspaper, to: "/admin/posts" },
-    { label: "Unread messages", value: stats.data?.unread, icon: Inbox, to: "/admin/messages" },
-  ] as const;
-  return (
-    <div>
-      <h1 className="text-3xl font-extrabold text-navy">Dashboard</h1>
-      <p className="mt-1 text-muted-foreground">Manage everything on the public website from here.</p>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {cards.map((c) => (
-          <Link key={c.label} to={c.to} className="rounded-2xl border bg-card p-6 shadow-soft transition-shadow hover:shadow-lift">
-            <c.icon className="h-6 w-6 text-emerald" />
-            <p className="mt-4 text-sm text-muted-foreground">{c.label}</p>
-            {stats.isLoading ? <Skeleton className="mt-1 h-8 w-12" /> : <p className="text-3xl font-extrabold text-navy">{c.value}</p>}
-          </Link>
-        ))}
-      </div>
-      <div className="mt-10 rounded-2xl border bg-card p-6">
-        <h2 className="font-bold text-navy">Getting started</h2>
-        <ul className="mt-3 list-inside list-disc space-y-1.5 text-sm text-muted-foreground">
-          <li>Add contact details, registration status and logos in <Link to="/admin/settings" className="text-emerald underline">Site settings</Link>.</li>
-          <li>Only items marked <strong>Published</strong> appear on the public website.</li>
-          <li>Messages from the contact, volunteer and partner forms arrive in <Link to="/admin/messages" className="text-emerald underline">Messages</Link>.</li>
-        </ul>
-      </div>
-    </div>
-  );
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+export const Route=createFileRoute("/_authenticated/admin/")({validateSearch:(s:Record<string,unknown>):{from?:string;to?:string}=>({...(typeof s["from"]==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s["from"])?{from:s["from"]}:{}),...(typeof s["to"]==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s["to"])?{to:s["to"]}:{})}),loaderDeps:({search})=>search,loader:({context,deps})=>context.queryClient.ensureQueryData(overviewQuery(deps.from,deps.to)),head:()=>adminHead("Overview"),errorComponent:({error,reset})=><div className="p-6"><h1>Overview unavailable</h1><p>{error instanceof Error?error.message:"Please try again"}</p><Button onClick={reset}>Try again</Button></div>,notFoundComponent:()=> <p>Dashboard not found.</p>,component:Dashboard});
+function Dashboard(){
+ const {from,to}=Route.useSearch();const nav=Route.useNavigate();const {data:s}=useSuspenseQuery(overviewQuery(from,to));
+ const cards=[{label:"Verified donations",value:s.donations?.length?s.donations.map(d=>`${d.currency} ${Number(d.total).toLocaleString()}`).join(" · "):s.donations===null?null:"0",icon:HandHeart,to:"/admin/donations"},{label:"Active campaigns",value:s.campaigns,icon:Megaphone,to:"/admin/campaigns"},{label:"Active projects",value:s.projects,icon:FolderKanban,to:"/admin/projects"},{label:"Volunteer applications",value:s.volunteers,icon:Users,to:"/admin/volunteers"},{label:"Pending assistance",value:s.cases,icon:LifeBuoy,to:"/admin/assistance"},{label:"Upcoming events",value:s.events,icon:CalendarDays,to:"/admin/events"},{label:"Published articles",value:s.articles,icon:Newspaper,to:"/admin/posts"},{label:"Contact inquiries",value:s.messages,icon:Inbox,to:"/admin/messages"}] as const;
+ const notices=[{label:"Unread contact inquiries",n:s.unread_messages,to:"/admin/messages"},{label:"Volunteers awaiting review",n:s.pending_volunteers,to:"/admin/volunteers"},{label:"Pending assistance requests",n:s.cases,to:"/admin/assistance"}] as const;
+ const currency=s.donation_chart?.[0]?.currency;
+ return <div><div className="flex flex-wrap items-start justify-between gap-5"><div><p className="eyebrow">Foundation control centre</p><h1 className="mt-2 text-3xl font-extrabold text-navy md:text-4xl">Overview</h1><p className="mt-2 text-muted-foreground">A clear view of your foundation's work.</p></div><Button variant="outline" onClick={()=>{exportCsv("foundation-overview.csv",[["From",from??"All time","To",to??"Today"],["Metric","Value"],...cards.filter(c=>c.value!==null).map(c=>[c.label,c.value])]);supabase.rpc("log_admin_event",{_action:"export",_entity:"overview"});}}><Download/> Export overview</Button></div>
+ <div className="mt-7 flex flex-wrap items-end gap-3 rounded-2xl border bg-card p-4"><label className="text-xs font-semibold uppercase text-muted-foreground">From<Input type="date" value={from??""} onChange={e=>nav({search:p=>({...p,from:e.target.value||undefined})})}/></label><label className="text-xs font-semibold uppercase text-muted-foreground">To<Input type="date" value={to??""} onChange={e=>nav({search:p=>({...p,to:e.target.value||undefined})})}/></label><Button variant="ghost" onClick={()=>nav({search:{}})}>All time</Button><p className="max-w-sm text-xs text-muted-foreground">Filters use record creation dates. Active and upcoming statuses are evaluated today. No estimates or mixed-currency totals.</p></div>
+ <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{cards.map(c=><div key={c.label} className="rounded-2xl border bg-card p-5 shadow-soft"><div className="flex justify-between"><span className="inline-flex rounded-xl bg-emerald/10 p-2 text-emerald"><c.icon className="size-5"/></span>{c.value!==null&&<Link to={c.to} aria-label={`Manage ${c.label}`} className="p-2 text-muted-foreground"><ArrowUpRight className="size-4"/></Link>}</div><p className="mt-4 text-sm text-muted-foreground">{c.label}</p><p className={`${c.label==="Verified donations"?"text-xl":"text-3xl"} mt-2 break-words font-extrabold text-navy`}>{c.value===null?"—":c.value}</p>{c.value===null&&<p className="mt-2 text-xs text-muted-foreground">Not included in your staff permissions</p>}</div>)}</div>
+ <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"><section className="min-w-0 rounded-2xl border bg-card p-6"><h2 className="text-lg font-bold text-navy">Verified donations over time</h2><p className="mt-1 text-xs text-muted-foreground">Monthly totals · currencies shown separately</p>{s.donation_chart?.length?<>{[...new Set(s.donation_chart.map(r=>r.currency))].map(cur=><div key={cur} className="mt-6"><p className="text-sm font-semibold">{cur}</p><div className="h-60" aria-label={`Monthly verified donations in ${cur}`}><ResponsiveContainer width="100%" height="100%"><AreaChart data={s.donation_chart?.filter(d=>d.currency===cur)}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="month"/><YAxis/><Tooltip/><Area type="monotone" dataKey="total" stroke="var(--emerald)" fill="var(--emerald)" fillOpacity={0.12}/></AreaChart></ResponsiveContainer></div></div>)}</>:<div className="flex h-60 items-center justify-center rounded-xl bg-soft/50 text-center text-sm text-muted-foreground">{s.donation_chart===null?"Donation charts require finance access.":"No verified donations in this date range."}</div>}</section><section className="rounded-2xl border bg-card p-6"><div className="flex items-center gap-2"><Bell className="size-5 text-gold"/><h2 className="font-bold text-navy">Needs attention</h2></div><div className="mt-5 space-y-3">{notices.filter(n=>n.n!==null).map(n=><Link key={n.label} to={n.to} className="flex items-center justify-between gap-3 rounded-xl bg-soft p-4 text-sm"><span>{n.label}</span><span className="rounded-full bg-background px-3 py-1 font-bold text-emerald">{n.n}</span></Link>)}{notices.every(n=>n.n===null)&&<p className="text-sm text-muted-foreground">No review queues for your roles.</p>}</div><h3 className="mt-8 font-bold text-navy">Quick actions</h3><div className="mt-4 flex flex-wrap gap-2">{s.articles!==null&&<Button asChild variant="outline"><Link to="/admin/posts">Write an article</Link></Button>}{s.projects!==null&&<Button asChild variant="outline"><Link to="/admin/projects">Manage projects</Link></Button>}{s.donations!==null&&<Button asChild variant="outline"><Link to="/admin/donations">Record donation</Link></Button>}</div></section></div>
+ <section className="mt-6 rounded-2xl border bg-card p-6"><h2 className="text-lg font-bold text-navy">Recent administrative activity</h2><p className="mt-1 text-xs text-muted-foreground">{currency?"":""}Protected records of staff actions.</p>{s.activity.length?<ul className="mt-5 divide-y">{s.activity.map(a=><li key={a.id} className="grid gap-2 py-4 sm:grid-cols-[1fr_auto]"><div><p className="text-sm font-semibold capitalize text-navy">{a.action.replaceAll("_"," ")} · {a.entity.replaceAll("_"," ")}</p><p className="mt-1 text-sm text-muted-foreground">{a.summary||"Administrative action"}</p><p className="mt-1 text-xs text-muted-foreground">{a.actor_email??"Trusted setup"}</p></div><time className="text-xs text-muted-foreground">{new Date(a.created_at).toLocaleString()}</time></li>)}</ul>:<p className="mt-5 text-sm text-muted-foreground">No administrative activity in this date range.</p>}</section></div>;
 }

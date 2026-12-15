@@ -19,6 +19,21 @@ export const Route = createFileRoute("/_authenticated/admin/settings")({
 
 type K = keyof Settings;
 const SECTIONS: { title: string; fields: { k: K; label: string; type?: "textarea" | "image" | "boolean"; hint?: string }[] }[] = [
+  { title: "Website colours & defaults", fields: [
+    { k: "primary_color", label: "Primary colour", hint: "Six-digit hex colour, for example #073B6E. Leave blank for the original theme." },
+    { k: "accent_color", label: "Accent colour", hint: "Six-digit hex colour. Leave blank for the original theme." },
+    { k: "seo_title", label: "Default search title" }, { k: "seo_description", label: "Default search description", type: "textarea" },
+    { k: "footer_text", label: "Footer description", type: "textarea" }, { k: "copyright_text", label: "Copyright text" },
+  ]},
+  { title: "Newsletter & donations", fields: [
+    { k: "newsletter_enabled", label: "Show newsletter subscription form", type: "boolean" },
+    { k: "newsletter_intro", label: "Newsletter invitation text", type: "textarea" },
+    { k: "donation_currency", label: "Default donation currency" }, { k: "donation_amounts", label: "Suggested donation amounts", hint: "Comma-separated positive numbers. Does not enable online payments." },
+  ]},
+  { title: "Maintenance", fields: [
+    { k: "maintenance_mode", label: "Put public website in maintenance mode", type: "boolean", hint: "The public website shows a maintenance message. Authorized staff can still reach /admin." },
+    { k: "maintenance_message", label: "Maintenance message", type: "textarea" },
+  ]},
   { title: "Organisation", fields: [
     { k: "org_name", label: "Official name" }, { k: "abbreviation", label: "Abbreviation" }, { k: "motto", label: "Motto" },
     { k: "country", label: "Country" },
@@ -63,6 +78,8 @@ function SettingsPage() {
   const save = useMutation({
     mutationFn: async () => {
       const { id, updated_at, ...rest } = form as Settings;
+      for (const k of ["primary_color", "accent_color"] as const) { if (!rest[k]) rest[k] = null; else if (!/^#[0-9a-fA-F]{6}$/.test(rest[k]!)) throw new Error("Colours must use six-digit hex values."); }
+      for (const k of ["facebook_url","x_url","instagram_url","linkedin_url","youtube_url"] as const) if (rest[k] && !/^https:\/\//.test(rest[k]!)) throw new Error("Social links must use HTTPS.");
       const { error } = await supabase.from("site_settings").update(rest).eq("id", 1);
       if (error) throw error;
     },
@@ -93,7 +110,7 @@ function SettingsPage() {
                   ) : f.type === "textarea" ? (
                     <Textarea id={`s-${f.k}`} rows={4} value={(form[f.k] as string) ?? ""} onChange={(e) => setForm((s) => ({ ...s, [f.k]: e.target.value }))} />
                   ) : f.type === "boolean" ? (
-                    <label className="flex min-h-9 items-center gap-3"><input id={`s-${f.k}`} type="checkbox" className="size-4 accent-emerald" checked={Boolean(form[f.k])} onChange={(e) => setForm((s) => ({ ...s, [f.k]: e.target.checked }))} /><span className="text-sm text-muted-foreground">Verified for public display</span></label>
+                    <label className="flex min-h-9 items-center gap-3"><input id={`s-${f.k}`} type="checkbox" className="size-4 accent-emerald" checked={Boolean(form[f.k])} onChange={(e) => setForm((s) => ({ ...s, [f.k]: e.target.checked }))} /><span className="text-sm text-muted-foreground">Enabled</span></label>
                   ) : (
                     <Input id={`s-${f.k}`} value={(form[f.k] as string) ?? ""} onChange={(e) => setForm((s) => ({ ...s, [f.k]: e.target.value }))} />
                   )}

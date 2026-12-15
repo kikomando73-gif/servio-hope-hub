@@ -1,0 +1,6 @@
+import { queryOptions } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+export type Activity = {id:number;created_at:string;actor_email:string|null;action:string;entity:string;entity_id:string|null;summary:string};
+export type Overview = {donations:{currency:string;total:number}[]|null;donation_chart:{month:string;currency:string;total:number}[]|null;campaigns:number|null;projects:number|null;events:number|null;volunteers:number|null;pending_volunteers:number|null;cases:number|null;articles:number|null;messages:number|null;unread_messages:number|null;activity:Activity[]};
+export const overviewQuery=(from?:string,to?:string)=>queryOptions({queryKey:["admin","overview",from??"",to??""],queryFn:async()=>{const {data,error}=await supabase.rpc("admin_overview",{...(from?{_from:from}:{}),...(to?{_to:to}:{})});if(error)throw error;return data as unknown as Overview;},staleTime:20_000});
+export const adminHead=(title:string)=>({meta:[{title:`${title} — SHF Administration`},{name:"description",content:`Foundation administration: ${title}.`},{property:"og:title",content:`${title} — SHF Administration`},{property:"og:description",content:"Secure foundation administration."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"},{name:"robots",content:"noindex"}]});

@@ -1,0 +1,6 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { Bell } from "lucide-react";
+import { overviewQuery, adminHead } from "@/lib/admin-dashboard";
+export const Route=createFileRoute("/_authenticated/admin/notifications")({head:()=>adminHead("Notifications"),component:Notifications});
+function Notifications(){const q=useQuery(overviewQuery());const s=q.data;const notices=[{n:s?.unread_messages,label:"Unread contact inquiries",to:"/admin/messages"},{n:s?.pending_volunteers,label:"Volunteer applications awaiting review",to:"/admin/volunteers"},{n:s?.cases,label:"Assistance requests requiring attention",to:"/admin/assistance"}] as const;return <div><Bell className="mb-4 size-9 text-gold"/><h1 className="text-3xl font-bold text-navy">Notifications</h1><p className="mt-2 text-muted-foreground">Live review queues from stored records, limited to your staff roles. Resolve items in their workspace to clear the queue.</p><div className="mt-6 space-y-3">{notices.filter(n=>n.n!=null).map(n=><Link key={n.to} to={n.to} className="flex items-center justify-between gap-4 rounded-2xl border bg-card p-6"><span className="font-semibold">{n.label}</span><span className="rounded-full bg-soft px-4 py-2 font-bold text-emerald">{n.n}</span></Link>)}</div>{q.isError&&<p>{q.error.message}</p>}</div>;}

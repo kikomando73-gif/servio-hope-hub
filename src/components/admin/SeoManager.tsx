@@ -1,0 +1,16 @@
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { Link } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+const TABLES=["posts","programs","projects","campaigns","events","partners","reports_publications"] as const;
+type Table=typeof TABLES[number];
+export function SeoManager(){
+ const qc=useQueryClient();const [table,setTable]=useState<Table>("posts");const [editing,setEditing]=useState<{id:string;title:string;seo_title:string;seo_description:string}|null>(null);
+ const q=useQuery({queryKey:["admin","seo",table],queryFn:async()=>{const {data,error}=await supabase.from(table).select("id,title,seo_title,seo_description").order("title");if(error)throw error;return data;}});
+ const m=useMutation({mutationFn:async()=>{if(!editing)return;const {error}=await supabase.from(table).update({seo_title:editing.seo_title,seo_description:editing.seo_description}).eq("id",editing.id);if(error)throw error;},onSuccess:()=>{toast.success("SEO saved");setEditing(null);qc.invalidateQueries();},onError:(e:Error)=>toast.error(e.message)});
+ return <div><h1 className="text-3xl font-bold text-navy">SEO Management</h1><p className="mt-2 text-muted-foreground">Manage search titles and descriptions. Page-specific settings override default website information.</p><div className="mt-6 flex flex-wrap gap-3"><select aria-label="SEO content type" className="rounded border p-2" value={table} onChange={e=>{setTable(e.target.value as Table);setEditing(null);}}>{TABLES.map(t=><option value={t} key={t}>{t.replaceAll("_"," ")}</option>)}</select><Button asChild variant="outline"><Link to="/admin/content">Structured page SEO</Link></Button><Button asChild variant="outline"><Link to="/admin/settings">Default website SEO</Link></Button></div><div className="mt-6 rounded-2xl border bg-card">{q.isError?<p className="p-5">You do not have permission to manage this content.</p>:!q.data?.length?<p className="p-5">No content records yet.</p>:q.data.map(r=><div key={r.id} className="flex flex-wrap items-center justify-between gap-3 border-b p-5"><div><p className="font-semibold">{r.title}</p><p className="text-xs text-muted-foreground">{r.seo_title||"Using page title"}</p></div><Button variant="outline" onClick={()=>setEditing(r)}>Edit SEO</Button></div>)}</div>{editing&&<form onSubmit={e=>{e.preventDefault();m.mutate();}} className="mt-6 space-y-4 rounded-2xl border bg-card p-6"><h2 className="font-bold">{editing.title}</h2><label className="block text-sm">Search title<Input maxLength={160} value={editing.seo_title} onChange={e=>setEditing({...editing,seo_title:e.target.value})}/></label><label className="block text-sm">Search description<Textarea maxLength={320} value={editing.seo_description} onChange={e=>setEditing({...editing,seo_description:e.target.value})}/></label><div className="rounded-xl bg-soft p-4"><p className="font-bold text-navy">{editing.seo_title||editing.title}</p><p className="mt-2 text-sm">{editing.seo_description}</p></div><Button disabled={m.isPending}>Save SEO</Button></form>}</div>;
+}
