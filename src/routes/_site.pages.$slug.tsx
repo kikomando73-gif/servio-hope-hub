@@ -1,0 +1,6 @@
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { publishedPageQuery, parsePage } from "@/lib/page-builder";
+import { PageSections } from "@/components/site/PageSections";
+export const Route=createFileRoute("/_site/pages/$slug")({loader:async({context,params})=>{const p=await context.queryClient.ensureQueryData(publishedPageQuery(params.slug));if(!p)throw notFound();return p;},head:({loaderData:p})=>({meta:[{title:p?.seo_title||p?.title||"Page unavailable"},{name:"description",content:p?.seo_description||"Servio Hope Foundation"},{property:"og:title",content:p?.seo_title||p?.title||"Page unavailable"},{property:"og:description",content:p?.seo_description||"Servio Hope Foundation"},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary_large_image"},...(p?.og_image_url?.startsWith("https://")?[{property:"og:image",content:p.og_image_url}]:[])]}),errorComponent:()=> <p className="p-10">This page is temporarily unavailable.</p>,notFoundComponent:()=> <p className="p-10">Page not found.</p>,component:Page});
+function Page(){const {slug}=Route.useParams();const {data}=useSuspenseQuery(publishedPageQuery(slug));return <PageSections content={parsePage(data?.content)}/>;}

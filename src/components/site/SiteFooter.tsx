@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { settingsQuery, DEFAULT_LOGO } from "@/lib/site";
-import { NAV } from "./SiteHeader";
+import { ConfiguredNavigation } from "./ConfiguredNavigation";
+import { NewsletterForm } from "./NewsletterForm";
 
 export function SiteFooter() {
   const { data: s } = useQuery(settingsQuery);
@@ -23,7 +24,7 @@ export function SiteFooter() {
             <img src={logo} alt={s?.org_name ?? "Servio Hope Foundation"} width={120} height={120} loading="lazy" className="h-28 w-28 object-contain" />
           </div>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-primary-foreground/75">
-            {s?.org_name ?? "Servio Hope Foundation"} ({s?.abbreviation ?? "SHF"}) — a humanitarian and charitable foundation based in {s?.country ?? "Uganda"}.
+            {s?.footer_text || `${s?.org_name ?? "Servio Hope Foundation"} (${s?.abbreviation ?? "SHF"}) — a humanitarian and charitable foundation based in ${s?.country ?? "Uganda"}.`}
           </p>
           <p className="mt-2 text-xs text-primary-foreground/60">
             Status: {s?.legal_status ?? "—"}
@@ -33,10 +34,7 @@ export function SiteFooter() {
         <div>
           <h2 className="text-sm font-bold uppercase tracking-widest text-gold">Explore</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {NAV.map((n) => (
-              <li key={n.to}><Link to={n.to} className="text-primary-foreground/80 hover:text-gold">{n.label}</Link></li>
-            ))}
-            <li><Link to="/donate" className="text-primary-foreground/80 hover:text-gold">Donate</Link></li>
+            <ConfiguredNavigation location="footer" />
           </ul>
         </div>
         <div>
@@ -54,12 +52,12 @@ export function SiteFooter() {
               ))}
             </ul>
           )}
+          {s?.newsletter_enabled && <NewsletterForm intro={s.newsletter_intro}/>}
         </div>
       </div>
       <div className="border-t border-primary-foreground/10">
         <div className="container-site flex flex-col gap-2 py-6 text-xs text-primary-foreground/60 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} {s?.org_name ?? "Servio Hope Foundation"}. {s?.motto}</p>
-          <Link to="/auth" className="hover:text-gold">Staff sign in</Link>
+          <p>{s?.copyright_text || `© ${new Date().getFullYear()} ${s?.org_name ?? "Servio Hope Foundation"}. ${s?.motto ?? ""}`}</p>
         </div>
       </div>
     </footer>

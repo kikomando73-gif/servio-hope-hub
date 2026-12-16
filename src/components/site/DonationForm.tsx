@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { CheckCircle2, HandHeart } from "lucide-react";
@@ -6,13 +6,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { programsQuery } from "@/lib/site";
+import { settingsQuery, programsQuery } from "@/lib/site";
 import { campaignsQuery, currencies, designations, frequencies, validateDonation } from "@/lib/donations";
 import { cn } from "@/lib/utils";
 
 const QUICK_AMOUNTS = [20_000, 50_000, 100_000, 250_000];
 
 export function DonationForm() {
+  const settings = useQuery(settingsQuery);
+  const amounts = settings.data?.donation_amounts.split(",").map(Number).filter(n=>Number.isFinite(n)&&n>0) ?? [];
+  const quickAmounts = amounts.length ? amounts : QUICK_AMOUNTS;
   const programmes = useQuery(programsQuery);
   const campaigns = useQuery(campaignsQuery);
   const [done, setDone] = useState(false);
@@ -28,6 +31,7 @@ export function DonationForm() {
     donor_phone: "",
     is_anonymous: false,
   });
+  useEffect(()=>{if(settings.data?.donation_currency && currencies.includes(settings.data.donation_currency as typeof currencies[number])) setForm(f=>({...f,currency:settings.data!.donation_currency}));},[settings.data?.donation_currency]);
   const set = (key: string, value: unknown) => setForm((f) => ({ ...f, [key]: value }));
 
   const submit = useMutation({
@@ -125,7 +129,7 @@ export function DonationForm() {
         <div>
           <Label htmlFor="d-amount" className="text-sm font-semibold text-navy">Amount</Label>
           <div className="mt-2 flex flex-wrap gap-2">
-            {QUICK_AMOUNTS.map((amount) => (
+            {quickAmounts.map((amount) => (
               <button key={amount} type="button" onClick={() => set("amount", amount)}
                 className={cn("rounded-full border px-4 py-2 text-sm font-semibold transition-colors", form.amount === amount ? "border-gold bg-gold text-ink" : "hover:bg-soft")}
                 aria-pressed={form.amount === amount}>{amount.toLocaleString()}</button>

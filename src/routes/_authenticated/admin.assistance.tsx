@@ -82,7 +82,7 @@ function AssistanceAdmin() {
             <ul className="divide-y">
               {items.map((r) => (
                 <li key={r.id}>
-                  <button className="flex w-full items-start gap-4 p-4 text-left" onClick={() => setOpenId(openId === r.id ? null : r.id)} aria-expanded={openId === r.id}>
+                  <button className="flex w-full items-start gap-4 p-4 text-left" onClick={() => { if(openId !== r.id) supabase.rpc("log_admin_event", {_action:"case_viewed",_entity:"assistance_requests",_entity_id:r.id}); setOpenId(openId === r.id ? null : r.id); }} aria-expanded={openId === r.id}>
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-bold text-navy">{r.full_name}{r.community_name && <span className="font-normal text-muted-foreground"> · {r.community_name}</span>}</p>
                       <p className="truncate text-sm text-muted-foreground">{ASSISTANCE_CATEGORIES[r.category as AssistanceCategory]}{r.assigned_to && ` · Assigned to ${r.assigned_to}`}</p>

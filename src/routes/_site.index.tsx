@@ -4,6 +4,8 @@ import { ArrowRight, BookOpen, HeartPulse, Sprout, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { settingsQuery, programsQuery, projectsQuery, postsQuery } from "@/lib/site";
+import { publishedPageQuery, parsePage } from "@/lib/page-builder";
+import { PageSections } from "@/components/site/PageSections";
 import { ContentCard, CardGridSkeleton, EmptyState, SectionHeading } from "@/components/site/ui";
 import heroImg from "@/assets/hero.jpg";
 import communityImg from "@/assets/community.jpg";
@@ -31,12 +33,14 @@ const ICONS: Record<string, typeof BookOpen> = {
 };
 
 function Home() {
+  const custom = useQuery(publishedPageQuery("home"));
   const settings = useQuery(settingsQuery);
   const programs = useQuery(programsQuery);
   const projects = useQuery(projectsQuery);
   const posts = useQuery(postsQuery);
   const s = settings.data;
 
+  if (custom.data) return <PageSections content={parsePage(custom.data.content)} />;
   return (
     <>
       {/* Hero */}

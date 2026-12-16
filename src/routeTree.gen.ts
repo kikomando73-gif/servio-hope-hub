@@ -19,7 +19,10 @@ import { Route as SiteIndexRouteImport } from './routes/_site.index'
 import { Route as SiteAboutRouteImport } from './routes/_site.about'
 import { Route as SiteContactRouteImport } from './routes/_site.contact'
 import { Route as SiteDonateRouteImport } from './routes/_site.donate'
+import { Route as SiteEventsRouteImport } from './routes/_site.events'
 import { Route as SiteGetInvolvedRouteImport } from './routes/_site.get-involved'
+import { Route as SitePartnersRouteImport } from './routes/_site.partners'
+import { Route as SiteReportsRouteImport } from './routes/_site.reports'
 import { Route as SiteRequestAssistanceRouteImport } from './routes/_site.request-assistance'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAboutRouteImport } from './routes/_authenticated/admin.about'
@@ -54,6 +57,7 @@ import { Route as SiteGalleryIndexRouteImport } from './routes/_site.gallery.ind
 import { Route as SiteGallerySlugRouteImport } from './routes/_site.gallery.$slug'
 import { Route as SiteNewsIndexRouteImport } from './routes/_site.news.index'
 import { Route as SiteNewsSlugRouteImport } from './routes/_site.news.$slug'
+import { Route as SitePagesSlugRouteImport } from './routes/_site.pages.$slug'
 import { Route as SiteProgramsIndexRouteImport } from './routes/_site.programs.index'
 import { Route as SiteProgramsSlugRouteImport } from './routes/_site.programs.$slug'
 import { Route as SiteProjectsIndexRouteImport } from './routes/_site.projects.index'
@@ -107,9 +111,24 @@ const SiteDonateRoute = SiteDonateRouteImport.update({
   path: '/donate',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteEventsRoute = SiteEventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteGetInvolvedRoute = SiteGetInvolvedRouteImport.update({
   id: '/get-involved',
   path: '/get-involved',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SitePartnersRoute = SitePartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteReportsRoute = SiteReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteRequestAssistanceRoute = SiteRequestAssistanceRouteImport.update({
@@ -301,6 +320,11 @@ const SiteNewsSlugRoute = SiteNewsSlugRouteImport.update({
   path: '/news/$slug',
   getParentRoute: () => SiteRoute,
 } as any)
+const SitePagesSlugRoute = SitePagesSlugRouteImport.update({
+  id: '/pages/$slug',
+  path: '/pages/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteProgramsIndexRoute = SiteProgramsIndexRouteImport.update({
   id: '/programs/',
   path: '/programs/',
@@ -331,7 +355,10 @@ export interface FileRoutesByFullPath {
   '/about': typeof SiteAboutRoute
   '/contact': typeof SiteContactRoute
   '/donate': typeof SiteDonateRoute
+  '/events': typeof SiteEventsRoute
   '/get-involved': typeof SiteGetInvolvedRoute
+  '/partners': typeof SitePartnersRoute
+  '/reports': typeof SiteReportsRoute
   '/request-assistance': typeof SiteRequestAssistanceRoute
   '/admin/about': typeof AuthenticatedAdminAboutRoute
   '/admin/assistance': typeof AuthenticatedAdminAssistanceRoute
@@ -362,6 +389,7 @@ export interface FileRoutesByFullPath {
   '/campaigns/$slug': typeof SiteCampaignsSlugRoute
   '/gallery/$slug': typeof SiteGallerySlugRoute
   '/news/$slug': typeof SiteNewsSlugRoute
+  '/pages/$slug': typeof SitePagesSlugRoute
   '/programs/$slug': typeof SiteProgramsSlugRoute
   '/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
@@ -379,7 +407,10 @@ export interface FileRoutesByTo {
   '/about': typeof SiteAboutRoute
   '/contact': typeof SiteContactRoute
   '/donate': typeof SiteDonateRoute
+  '/events': typeof SiteEventsRoute
   '/get-involved': typeof SiteGetInvolvedRoute
+  '/partners': typeof SitePartnersRoute
+  '/reports': typeof SiteReportsRoute
   '/request-assistance': typeof SiteRequestAssistanceRoute
   '/admin/about': typeof AuthenticatedAdminAboutRoute
   '/admin/assistance': typeof AuthenticatedAdminAssistanceRoute
@@ -410,6 +441,7 @@ export interface FileRoutesByTo {
   '/campaigns/$slug': typeof SiteCampaignsSlugRoute
   '/gallery/$slug': typeof SiteGallerySlugRoute
   '/news/$slug': typeof SiteNewsSlugRoute
+  '/pages/$slug': typeof SitePagesSlugRoute
   '/programs/$slug': typeof SiteProgramsSlugRoute
   '/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
@@ -430,7 +462,10 @@ export interface FileRoutesById {
   '/_site/about': typeof SiteAboutRoute
   '/_site/contact': typeof SiteContactRoute
   '/_site/donate': typeof SiteDonateRoute
+  '/_site/events': typeof SiteEventsRoute
   '/_site/get-involved': typeof SiteGetInvolvedRoute
+  '/_site/partners': typeof SitePartnersRoute
+  '/_site/reports': typeof SiteReportsRoute
   '/_site/request-assistance': typeof SiteRequestAssistanceRoute
   '/_site/': typeof SiteIndexRoute
   '/_authenticated/admin/about': typeof AuthenticatedAdminAboutRoute
@@ -462,6 +497,7 @@ export interface FileRoutesById {
   '/_site/campaigns/$slug': typeof SiteCampaignsSlugRoute
   '/_site/gallery/$slug': typeof SiteGallerySlugRoute
   '/_site/news/$slug': typeof SiteNewsSlugRoute
+  '/_site/pages/$slug': typeof SitePagesSlugRoute
   '/_site/programs/$slug': typeof SiteProgramsSlugRoute
   '/_site/projects/$slug': typeof SiteProjectsSlugRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
@@ -482,7 +518,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/donate'
+    | '/events'
     | '/get-involved'
+    | '/partners'
+    | '/reports'
     | '/request-assistance'
     | '/admin/about'
     | '/admin/assistance'
@@ -513,6 +552,7 @@ export interface FileRouteTypes {
     | '/campaigns/$slug'
     | '/gallery/$slug'
     | '/news/$slug'
+    | '/pages/$slug'
     | '/programs/$slug'
     | '/projects/$slug'
     | '/admin/'
@@ -530,7 +570,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/donate'
+    | '/events'
     | '/get-involved'
+    | '/partners'
+    | '/reports'
     | '/request-assistance'
     | '/admin/about'
     | '/admin/assistance'
@@ -561,6 +604,7 @@ export interface FileRouteTypes {
     | '/campaigns/$slug'
     | '/gallery/$slug'
     | '/news/$slug'
+    | '/pages/$slug'
     | '/programs/$slug'
     | '/projects/$slug'
     | '/admin'
@@ -580,7 +624,10 @@ export interface FileRouteTypes {
     | '/_site/about'
     | '/_site/contact'
     | '/_site/donate'
+    | '/_site/events'
     | '/_site/get-involved'
+    | '/_site/partners'
+    | '/_site/reports'
     | '/_site/request-assistance'
     | '/_site/'
     | '/_authenticated/admin/about'
@@ -612,6 +659,7 @@ export interface FileRouteTypes {
     | '/_site/campaigns/$slug'
     | '/_site/gallery/$slug'
     | '/_site/news/$slug'
+    | '/_site/pages/$slug'
     | '/_site/programs/$slug'
     | '/_site/projects/$slug'
     | '/_authenticated/admin/'
@@ -702,11 +750,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteDonateRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/events': {
+      id: '/_site/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof SiteEventsRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/get-involved': {
       id: '/_site/get-involved'
       path: '/get-involved'
       fullPath: '/get-involved'
       preLoaderRoute: typeof SiteGetInvolvedRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/partners': {
+      id: '/_site/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof SitePartnersRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/reports': {
+      id: '/_site/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof SiteReportsRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/request-assistance': {
@@ -947,6 +1016,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteNewsSlugRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/pages/$slug': {
+      id: '/_site/pages/$slug'
+      path: '/pages/$slug'
+      fullPath: '/pages/$slug'
+      preLoaderRoute: typeof SitePagesSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/programs/': {
       id: '/_site/programs/'
       path: '/programs'
@@ -1056,12 +1132,16 @@ interface SiteRouteChildren {
   SiteAboutRoute: typeof SiteAboutRoute
   SiteContactRoute: typeof SiteContactRoute
   SiteDonateRoute: typeof SiteDonateRoute
+  SiteEventsRoute: typeof SiteEventsRoute
   SiteGetInvolvedRoute: typeof SiteGetInvolvedRoute
+  SitePartnersRoute: typeof SitePartnersRoute
+  SiteReportsRoute: typeof SiteReportsRoute
   SiteRequestAssistanceRoute: typeof SiteRequestAssistanceRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SiteCampaignsSlugRoute: typeof SiteCampaignsSlugRoute
   SiteGallerySlugRoute: typeof SiteGallerySlugRoute
   SiteNewsSlugRoute: typeof SiteNewsSlugRoute
+  SitePagesSlugRoute: typeof SitePagesSlugRoute
   SiteProgramsSlugRoute: typeof SiteProgramsSlugRoute
   SiteProjectsSlugRoute: typeof SiteProjectsSlugRoute
   SiteCampaignsIndexRoute: typeof SiteCampaignsIndexRoute
@@ -1075,12 +1155,16 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteAboutRoute: SiteAboutRoute,
   SiteContactRoute: SiteContactRoute,
   SiteDonateRoute: SiteDonateRoute,
+  SiteEventsRoute: SiteEventsRoute,
   SiteGetInvolvedRoute: SiteGetInvolvedRoute,
+  SitePartnersRoute: SitePartnersRoute,
+  SiteReportsRoute: SiteReportsRoute,
   SiteRequestAssistanceRoute: SiteRequestAssistanceRoute,
   SiteIndexRoute: SiteIndexRoute,
   SiteCampaignsSlugRoute: SiteCampaignsSlugRoute,
   SiteGallerySlugRoute: SiteGallerySlugRoute,
   SiteNewsSlugRoute: SiteNewsSlugRoute,
+  SitePagesSlugRoute: SitePagesSlugRoute,
   SiteProgramsSlugRoute: SiteProgramsSlugRoute,
   SiteProjectsSlugRoute: SiteProjectsSlugRoute,
   SiteCampaignsIndexRoute: SiteCampaignsIndexRoute,

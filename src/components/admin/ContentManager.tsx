@@ -1,3 +1,4 @@
+import { VersionHistory } from "./Workspace";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -47,6 +48,7 @@ export function ContentManager({ table, title, singular, fields, orderBy = "sort
       return data as unknown as Row[];
     },
   });
+  const [preview, setPreview] = useState(false);
   const [editing, setEditing] = useState<Partial<Row> | null>(null);
   const [deleting, setDeleting] = useState<Row | null>(null);
 
@@ -182,12 +184,17 @@ export function ContentManager({ table, title, singular, fields, orderBy = "sort
                   )}
                 </div>
               ))}
+              <div className="space-y-2"><Label htmlFor="f-seo-title">SEO title</Label><Input id="f-seo-title" value={editing["seo_title"] ?? ""} onChange={e=>set("seo_title",e.target.value)}/><Label htmlFor="f-seo-description">SEO description</Label><Textarea id="f-seo-description" value={editing["seo_description"] ?? ""} onChange={e=>set("seo_description",e.target.value)}/></div>
+              <Button type="button" variant="outline" onClick={()=>setPreview(!preview)}>Preview draft</Button>
+              {preview && <article className="rounded-xl bg-soft p-6"><h2 className="text-2xl font-bold text-navy">{editing.title}</h2><p className="mt-4 whitespace-pre-line">{editing["body"] || editing["summary"]}</p></article>}
+              {editing.id && <VersionHistory entity={table} id={editing.id} onRestored={()=>{setEditing(null);invalidate();}}/>}
               {table === "projects" && <ProjectFinanceEditor id={editing.id} value={editing.finance} onChange={value => set("finance", value)} />}
               <div className="flex items-center gap-3 rounded-lg bg-soft p-3"><Switch id="f-pub" disabled={!!editing.archived} checked={!!editing.published} onCheckedChange={(v) => set("published", v)} /><Label htmlFor="f-pub">{editing.archived ? "Archived — restore before publishing" : approvalRequired ? "Administrator approved — publish on website" : "Published (visible on website)"}</Label></div>
             </form>
           )}
           <DialogFooter>
             <Button variant="outline" onClick={() => setEditing(null)}>Cancel</Button>
+            <Button variant="outline" disabled={save.isPending} onClick={()=>editing&&save.mutate({...editing,published:false})}>Save Draft</Button>
             <Button type="submit" form="cm-form" disabled={save.isPending}>{save.isPending ? "Saving…" : "Save"}</Button>
           </DialogFooter>
         </DialogContent>

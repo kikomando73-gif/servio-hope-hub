@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { settingsQuery, DEFAULT_LOGO } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { ConfiguredNavigation } from "./ConfiguredNavigation";
 
 export const NAV = [
   { to: "/about", label: "About" },
@@ -51,16 +52,7 @@ export function SiteHeader() {
           </span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          {NAV.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              className="rounded-full px-3.5 py-2 text-sm font-medium text-ink/80 transition-colors hover:bg-soft hover:text-navy"
-              activeProps={{ className: "text-navy bg-soft" }}
-            >
-              {n.label}
-            </Link>
-          ))}
+          <ConfiguredNavigation />
         </nav>
         <div className="flex items-center gap-2">
           <Button asChild variant="gold" className="hidden rounded-full px-5 sm:inline-flex">
@@ -81,11 +73,7 @@ export function SiteHeader() {
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="border-t bg-background lg:hidden">
           <div className="container-site flex flex-col py-3">
-            {NAV.map((n) => (
-              <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 font-medium hover:bg-soft" activeProps={{ className: "text-navy bg-soft" }}>
-                {n.label}
-              </Link>
-            ))}
+            <ConfiguredNavigation mobile onClick={() => setOpen(false)} />
             <Button asChild variant="gold" className="mt-2 rounded-full">
               <Link to="/donate" onClick={() => setOpen(false)}>Donate</Link>
             </Button>
