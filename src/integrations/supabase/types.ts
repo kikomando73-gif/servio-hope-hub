@@ -800,6 +800,10 @@ export type Database = {
           og_image_url: string | null
           published: Json | null
           published_at: string | null
+          published_og_image_url: string | null
+          published_seo_description: string | null
+          published_seo_title: string | null
+          published_title: string | null
           seo_description: string
           seo_title: string
           slug: string
@@ -815,6 +819,10 @@ export type Database = {
           og_image_url?: string | null
           published?: Json | null
           published_at?: string | null
+          published_og_image_url?: string | null
+          published_seo_description?: string | null
+          published_seo_title?: string | null
+          published_title?: string | null
           seo_description?: string
           seo_title?: string
           slug: string
@@ -829,6 +837,10 @@ export type Database = {
           og_image_url?: string | null
           published?: Json | null
           published_at?: string | null
+          published_og_image_url?: string | null
+          published_seo_description?: string | null
+          published_seo_title?: string | null
+          published_title?: string | null
           seo_description?: string
           seo_title?: string
           slug?: string

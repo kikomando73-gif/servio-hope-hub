@@ -127,6 +127,13 @@
       "when": 1797228241371,
       "tag": "0017_invite_only_signup_and_content_versions",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797498635813,
+      "tag": "0018_protect_published_page_metadata_and_menu_links",
+      "breakpoints": true
     }
   ]
 }
