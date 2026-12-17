@@ -34,8 +34,8 @@ use the editor.
 - Site content is read/written via the browser Supabase client with RLS; public message submissions use a validated server function and owner notification, while staff manage the inbox through RLS. Why: CMS editing stays simple and public spam checks cannot be bypassed.
 - The `media` storage bucket is private (workspace blocks public buckets); uploads store 10-year signed URLs. Why: public images without a public bucket.
 - The shared media gallery uses consent-gated media and album records; existing programme, project and article galleries stay on their own records. Why: central media management without duplicating or unpublishing existing content.
-- First account to sign up becomes admin (DB trigger); later accounts need a role row. Why: bootstrap without manual DB work.
-- About subsections and leadership profiles use dedicated publication-gated CMS records; only admins may modify them, and public queries filter published rows with deterministic display ordering. Why: draft approval must never expose unverified content or identities.
+- Administrative roles use MFA-aware area permissions in RLS and protected RPCs; initial Super Admin is trusted-provisioned, with invitation-only signup and no first-user grant. Why: prevents bootstrap takeover and cross-role data access.
+- About subsections and leadership profiles use dedicated publication-gated CMS records; content-authorized staff may modify them, and public queries filter published rows with deterministic display ordering. Why: draft approval must never expose unverified content or identities.
 - AI features run in server functions (`*.functions.ts` + `*.server.ts`) via the AI Gateway and ground answers only in published CMS records. Why: keeps keys server-side and prevents invented claims.
 - Project financial source records are staff-only; public reads use the masked public_project_finances view and published, unarchived project queries. Why: undisclosed budgets and unverified achievements must never reach public clients, including related-project listings.
 - Project supporting documents use PDF uploads in the existing private media bucket and explicit external HTTPS links. Why: reuses staff-only storage permissions and avoids executable document uploads.
@@ -43,3 +43,5 @@ use the editor.
 - Articles use Tiptap JSON with an allowlisted React renderer; plain body text remains a compatibility fallback. Why: professional editing without rendering executable stored HTML.
 - Article publication uses status plus a due timestamp enforced in RLS and all public queries; scheduled rows become visible on reads when due. Why: no background job is required and staff sessions cannot leak drafts through public pages.
 - Migrated from a code archive; migration status lives in .lovable/migrate-external-project/ledger.json. Why: tracks pending data, users and files.
+
+- Structured pages keep private drafts and immutable versions separate from published JSON returned by narrow public RPCs; public menus reject unsafe schemes. Why: editors can preview and restore without exposing drafts or executable content.

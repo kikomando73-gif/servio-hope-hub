@@ -3,19 +3,14 @@ import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, FolderKanban, HandHeart, Layers } from "lucide-react";
 import { campaignDetailQuery, campaignProgress, campaignUpdates, formatAmount } from "@/lib/donations";
 import { Detail } from "@/components/site/Detail";
+import { contentHead } from "@/lib/content-seo";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_site/campaigns/$slug")({
-  head: ({ params }) => ({
-    meta: [
-      { title: `Campaign — Servio Hope Foundation` },
-      { name: "description", content: `Support the ${params.slug} fundraising campaign from Servio Hope Foundation.` },
-      { property: "og:title", content: "Fundraising Campaign — Servio Hope Foundation" },
-      { property: "og:description", content: "Track verified progress and support this campaign." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  loader: ({context,params})=>context.queryClient.ensureQueryData(campaignDetailQuery(params.slug)),
+  head: ({loaderData})=>contentHead(loaderData?.campaign,"Campaign"),
+  errorComponent: ()=> <p className="p-10">Campaign is temporarily unavailable.</p>,
+  notFoundComponent: ()=> <p className="p-10">Campaign not found.</p>,
   component: CampaignPage,
 });
 

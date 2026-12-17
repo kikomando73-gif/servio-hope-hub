@@ -104,7 +104,7 @@ function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-soft lg:grid lg:grid-cols-[260px_1fr]">
-      <aside className={cn("fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col overflow-y-auto bg-sidebar p-5 transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0", open ? "translate-x-0" : "-translate-x-full")}>
+      <aside className={cn("fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col overflow-y-auto bg-sidebar p-5 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0", open ? "translate-x-0" : "-translate-x-full")}>
         <div className="mb-5 flex shrink-0 items-center gap-3">
           <span className="rounded-xl bg-background p-1.5"><img src={DEFAULT_LOGO} alt="" className="h-10 w-10 object-contain" /></span>
           <div className="leading-tight"><p className="font-display font-bold text-sidebar-foreground">SHF Admin</p><p className="text-xs text-sidebar-primary">{roles.data?.roles.map(r=>ROLE_LABELS[r]??r).join(" · ")}</p></div>
